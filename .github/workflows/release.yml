@@ -19,7 +19,17 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      # Manual checkout: this repo uses SHA-256 git objects, which actions/checkout cannot fetch by commit id.
+      - name: Checkout
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}"
+          $b64 = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("x-access-token:$env:GH_TOKEN"))
+          git -c "http.extraheader=AUTHORIZATION: basic $b64" fetch --depth=1 origin "${{ github.ref }}"
+          git checkout --force FETCH_HEAD
 
       - uses: actions/setup-dotnet@v4
         with:
@@ -65,4 +75,4 @@ jobs:
           $tag = "${{ steps.pack.outputs.tag }}"
           gh release view $tag 2>$null
           if ($LASTEXITCODE -eq 0) { Write-Host "Release $tag already exists - skipping."; exit 0 }
-          gh release create $tag out/NotchLite-win-x64.zip out/NotchLite-win-x64.zip.sha256 --title "NotchLite $tag" --notes-file out/notes.md --target "${{ github.sha }}"
+          gh release create $tag out/NotchLite-win-x64.zip out/NotchLite-win-x64.zip.sha256 --title "NotchLite $tag" --notes-file out/notes.md --target main
