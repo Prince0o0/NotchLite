@@ -4,7 +4,7 @@ name: Release
 # NotchLite-win-x64.zip (one self-contained NotchLite.exe) + its SHA256.
 # To release: change <Version> in NotchLite.csproj and push to main
 # (release vX.Y.Z is created if it does not exist yet), or push a v* tag.
-# "Run workflow" (manual) only builds and keeps the zip as a build artifact.
+# "Run workflow" (manual) only builds and keeps the zip as a build artifact. (Editing this file also re-runs it.)
 on:
   push:
     branches: [main]
