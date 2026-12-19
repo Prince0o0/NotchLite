@@ -2,7 +2,7 @@
 
 A small, free "notch" / Dynamic Island for the top of your Windows screen. Hover (or click) to expand it; it collapses back into a slim pill when you are not using it.
 
-> Personal project, made for fun and shared as-is. It targets Windows 10 (1903+) and Windows 11. The interface is Thai/English: it follows your Windows display language, and the English translation is still being completed (some screens are Thai-only for now). See "ภาษาไทย" below.
+> Personal project, made for fun and shared as-is. It targets Windows 10 (1903+) and Windows 11. The interface is Thai/English: it follows your Windows display language. Thai notes are in "ภาษาไทย" below.
 
 ## What it does
 
@@ -18,11 +18,11 @@ A small, free "notch" / Dynamic Island for the top of your Windows screen. Hover
 
 ## Install
 
-1. Download `NotchLite-win-x64.zip` from the Releases page and unzip it anywhere.
+1. Download `NotchLite.exe` from the [Releases page](../../releases/latest) (or `NotchLite-win-x64.zip`, which also holds the license and this README).
 2. Double-click `NotchLite.exe`. It lives in the system tray; double-click the tray icon (or right-click > Settings) to configure it.
 3. Optional: Settings > General > "Open with Windows".
 
-The release build already contains the .NET runtime, so nothing else needs to be installed. Windows SmartScreen may warn about an unsigned app the first time: choose "More info" > "Run anyway" if you trust it.
+The release build already contains the .NET runtime, so nothing else needs to be installed. The app is not code-signed yet, so Windows SmartScreen may show "Windows protected your PC" the first time: click **More info** > **Run anyway** if you trust it. If you use the zip, right-click it > Properties > **Unblock** before unzipping. You can compare the file with `SHA256SUMS.txt` on the release page.
 
 To uninstall: exit from the tray menu, turn off "Open with Windows", delete the folder, and (optionally) delete `%LocalAppData%\NotchLite`.
 
@@ -60,7 +60,7 @@ publish-share.bat              # share\NotchLite-win-x64.zip  (runtime included,
 
 NotchLite คือ "notch / Dynamic Island" เล็ก ๆ บนขอบบนของจอ Windows ชี้เมาส์เพื่อขยาย ใช้ดูเพลง+เนื้อเพลง ที่พักไฟล์ คลิปบอร์ด อากาศ ปฏิทิน ถาม AI ตัวจับเวลา และอื่น ๆ
 
-- ติดตั้ง: แตก zip แล้วดับเบิลคลิก `NotchLite.exe` (ไม่ต้องลง .NET เพิ่ม) ตั้งค่าได้ที่ไอคอนใน system tray
+- ติดตั้ง: โหลด `NotchLite.exe` จากหน้า Releases แล้วดับเบิลคลิก (ไม่ต้องลง .NET เพิ่ม) ตั้งค่าได้ที่ไอคอนใน system tray ถ้า Windows ขึ้น "Windows protected your PC" ให้กด More info แล้ว Run anyway (แอปยังไม่ได้เซ็นลายเซ็นดิจิทัล)
 - คู่มือภาษาไทยละเอียดอยู่ในไฟล์ [`README.txt`](README.txt)
 - ความเป็นส่วนตัว: ไม่มีบัญชี ไม่เก็บสถิติ ข้อมูลอยู่ในเครื่องที่ `%LocalAppData%\NotchLite` แอปยิงเน็ตเฉพาะตามตารางด้านบน (เนื้อเพลง อากาศ AI ที่คุณตั้งเอง และลิงก์ปฏิทินที่คุณใส่)
 
