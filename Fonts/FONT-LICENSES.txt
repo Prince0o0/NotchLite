@@ -1,0 +1,6 @@
+Fonts embedded in NotchLite (all under the SIL Open Font License 1.1, https://openfontlicense.org):
+  Sarabun            (Cadson Demak)            https://fonts.google.com/specimen/Sarabun
+  IBM Plex Sans Thai (IBM / Bangkok Type)      https://fonts.google.com/specimen/IBM+Plex+Sans+Thai
+  Prompt             (Cadson Demak)            https://fonts.google.com/specimen/Prompt
+  Noto Sans Thai     (Google)                  https://fonts.google.com/noto/specimen/Noto+Sans+Thai
+Noto Sans Thai here = static Regular/Bold cut from Google's variable font (no other changes).

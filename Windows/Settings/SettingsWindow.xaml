@@ -1,0 +1,259 @@
+<Window x:Class="NotchLite.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="NotchLite - ตั้งค่า"
+        Width="720" Height="620"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" WindowStartupLocation="CenterScreen"
+        Foreground="{DynamicResource ThText}" FontSize="13" FontFamily="{DynamicResource AppFont}"
+        UseLayoutRounding="True" SnapsToDevicePixels="True">
+
+    <Window.Resources>
+        <!-- สวิตช์เปิด/ปิด -->
+        <Style x:Key="SwitchStyle" TargetType="CheckBox">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Border x:Name="Track" Width="44" Height="26" CornerRadius="13" Background="{DynamicResource ThTrack}">
+                            <Ellipse x:Name="Knob" Width="20" Height="20" Fill="White" Stroke="#22000000" StrokeThickness="0.5"
+                                     HorizontalAlignment="Left" Margin="3,0,0,0"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Track" Property="Background" Value="{DynamicResource ThAccent}"/>
+                                <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/>
+                                <Setter TargetName="Knob" Property="Margin" Value="0,0,3,0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- แถบเลื่อนค่า -->
+        <Style x:Key="SliderStyle" TargetType="Slider">
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Height" Value="24"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Slider">
+                        <Grid Background="Transparent">
+                            <Border Height="4" CornerRadius="2" Background="{DynamicResource ThTrack}" VerticalAlignment="Center"/>
+                            <Track x:Name="PART_Track">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="{x:Static Slider.DecreaseLarge}" Focusable="False">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Border Height="4" CornerRadius="2" Background="{DynamicResource ThAccent}" VerticalAlignment="Center"/>
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.DecreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb Focusable="False" Width="16" Height="16">
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Ellipse Fill="White" Width="16" Height="16" Stroke="#33000000" StrokeThickness="0.8"/>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="{x:Static Slider.IncreaseLarge}" Focusable="False">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Border Background="Transparent"/>
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.IncreaseRepeatButton>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ปุ่มแบน -->
+        <Style x:Key="FlatButton" TargetType="Button">
+            <Setter Property="Foreground" Value="{DynamicResource ThText}"/>
+            <Setter Property="Background" Value="{DynamicResource ThBtn}"/>
+            <Setter Property="Padding" Value="14,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="7"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ThBtnHover}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ThBtnPress}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- รายการเมนูด้านซ้าย -->
+        <Style x:Key="NavStyle" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="{DynamicResource ThText}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Grid>
+                            <Border x:Name="Bd" CornerRadius="9" Padding="8,6" Margin="0,1" Background="Transparent">
+                                <ContentPresenter/>
+                            </Border>
+                            <Border x:Name="Bar" Width="3" CornerRadius="1.5" HorizontalAlignment="Left"
+                                    Margin="0,9" Background="{DynamicResource ThAccent}" Visibility="Collapsed"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ThNavHover}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ThNavOn}"/>
+                                <Setter TargetName="Bar" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- แถบเลื่อนบางโค้งมน สีตามธีม (แทนแถบสีเทาของ Windows) -->
+        <Style TargetType="ScrollBar">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Width" Value="12"/>
+            <Setter Property="MinWidth" Value="12"/>
+            <Setter Property="Margin" Value="0,4,2,12"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Grid Background="Transparent">
+                            <Track x:Name="PART_Track" IsDirectionReversed="True">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="{x:Static ScrollBar.PageUpCommand}" Focusable="False">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Border Background="Transparent"/>
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.DecreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb Focusable="False">
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Border x:Name="T" Background="{DynamicResource ThTrack}" CornerRadius="3" Margin="3,0"/>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="T" Property="Background" Value="{DynamicResource ThSubtle}"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsDragging" Value="True">
+                                                        <Setter TargetName="T" Property="Background" Value="{DynamicResource ThAccent}"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="{x:Static ScrollBar.PageDownCommand}" Focusable="False">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Border Background="Transparent"/>
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.IncreaseRepeatButton>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border x:Name="Frame" Background="{DynamicResource ThFrame}" CornerRadius="12" BorderBrush="{DynamicResource ThDivider}" BorderThickness="1"
+            Margin="0" ClipToBounds="True">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- แถบซ้าย -->
+            <Border Background="{DynamicResource ThSidebar}" Grid.Column="0" CornerRadius="11,0,0,11" MouseLeftButtonDown="Drag_Down">
+                <DockPanel Margin="12,16,12,12" LastChildFill="True">
+                    <StackPanel DockPanel.Dock="Bottom">
+                        <Border Height="1" Background="{DynamicResource ThSideLine}" Margin="4,6,4,8"/>
+                        <StackPanel x:Name="NavBottom"/>
+                    </StackPanel>
+
+                    <Border DockPanel.Dock="Top" Background="{DynamicResource ThLogoCard}" CornerRadius="12" Padding="10" Margin="0,0,0,12">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="pack://application:,,,/Assets/icon-64.png" Width="40" Height="40"
+                                   RenderOptions.BitmapScalingMode="HighQuality"/>
+                            <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="NotchLite" FontSize="14" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="SubTitleText" Text="การตั้งค่า" FontSize="11" Opacity="0.55"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border DockPanel.Dock="Top" Background="{DynamicResource ThInput}" CornerRadius="9" Height="32" Margin="0,0,0,10">
+                        <Grid>
+                            <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="12" Opacity="0.6"
+                                       VerticalAlignment="Center" HorizontalAlignment="Left" Margin="10,0,0,0"/>
+                            <TextBlock x:Name="SearchHint" Text="ค้นหาการตั้งค่า" FontSize="12.5" Opacity="0.5" IsHitTestVisible="False"
+                                       VerticalAlignment="Center" Margin="30,0,28,0"/>
+                            <TextBox x:Name="SearchBox" Margin="28,0,26,0" Background="Transparent" BorderThickness="0" FontSize="12.5"
+                                     Foreground="{DynamicResource ThText}" CaretBrush="{DynamicResource ThText}"
+                                     VerticalContentAlignment="Center" TextChanged="Search_Changed" PreviewKeyDown="Search_KeyDown"/>
+                            <TextBlock x:Name="SearchClear" Text="&#xE711;" FontFamily="Segoe MDL2 Assets" FontSize="10" Opacity="0.6"
+                                       VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,10,0" Cursor="Hand"
+                                       Visibility="Collapsed" MouseLeftButtonUp="SearchClear_Click"/>
+                        </Grid>
+                    </Border>
+
+                    <ScrollViewer VerticalScrollBarVisibility="Hidden">
+                        <StackPanel x:Name="Nav"/>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+
+            <!-- เนื้อหา -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="36"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Border Background="Transparent" MouseLeftButtonDown="Drag_Down"/>
+                <ScrollViewer x:Name="PageScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="PageHost" Margin="22,0,22,24"/>
+                </ScrollViewer>
+            </Grid>
+
+            <!-- ปุ่มปิดมุมขวาบน (โปร่งใส แล้วเป็นแดงตอนชี้) -->
+            <Border x:Name="CloseBtn" Grid.Column="1" Width="30" Height="30" CornerRadius="8" Background="Transparent"
+                    HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,7,10,0" Cursor="Hand"
+                    MouseLeftButtonUp="CloseDot_Click" ToolTip="ปิด">
+                <TextBlock x:Name="CloseX" Text="&#xE8BB;" FontFamily="Segoe MDL2 Assets" FontSize="10"
+                           Foreground="{DynamicResource ThSubtle}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

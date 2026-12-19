@@ -1,0 +1,17 @@
+# build output
+bin/
+obj/
+app/
+share/
+*.zip
+
+# IDE / user files
+.vs/
+.idea/
+*.user
+*.suo
+
+# local scratch / diagnostics (never commit)
+*.log
+dist/
+icon-test/
