@@ -52,19 +52,24 @@ jobs:
           Copy-Item README.md out/NotchLite/README.md
           Compress-Archive -Path out/NotchLite -DestinationPath out/NotchLite-win-x64.zip -Force
           $h = (Get-FileHash out/NotchLite-win-x64.zip -Algorithm SHA256).Hash.ToLower()
-          "$h  NotchLite-win-x64.zip" | Out-File -Encoding ascii out/NotchLite-win-x64.zip.sha256
+          $he = (Get-FileHash out/NotchLite/NotchLite.exe -Algorithm SHA256).Hash.ToLower()
+          Copy-Item out/NotchLite/NotchLite.exe out/NotchLite.exe
+          @("$he  NotchLite.exe", "$h  NotchLite-win-x64.zip") | Out-File -Encoding ascii out/SHA256SUMS.txt
           @(
-            "Unzip and double-click NotchLite.exe. No .NET install needed (Windows 10/11, 64-bit).",
+            "Download **NotchLite.exe** and double-click it (or use the zip, which also has LICENSE and README). No .NET install needed (Windows 10/11, 64-bit).",
             "",
             "If Windows shows a blue ""Windows protected your PC"" page: the file is not code-signed yet. Click **More info** then **Run anyway**. Tip: right-click the zip > Properties > Unblock before unzipping.",
             "",
-            "SHA256: ``$h``"
+            "SHA256 (exe): ``$he``",
+            "SHA256 (zip): ``$h``"
           ) | Out-File -Encoding utf8 out/notes.md
 
       - uses: actions/upload-artifact@v4
         with:
           name: NotchLite-win-x64
-          path: out/NotchLite-win-x64.zip
+          path: |
+            out/NotchLite.exe
+            out/NotchLite-win-x64.zip
 
       - name: Create GitHub Release
         if: github.event_name == 'push'
@@ -73,6 +78,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag = "${{ steps.pack.outputs.tag }}"
+          $files = @("out/NotchLite.exe", "out/NotchLite-win-x64.zip", "out/SHA256SUMS.txt")
           gh release view $tag 2>$null
-          if ($LASTEXITCODE -eq 0) { Write-Host "Release $tag already exists - skipping."; exit 0 }
-          gh release create $tag out/NotchLite-win-x64.zip out/NotchLite-win-x64.zip.sha256 --title "NotchLite $tag" --notes-file out/notes.md --target main
+          if ($LASTEXITCODE -eq 0) {
+            Write-Host "Release $tag exists - replacing its files."
+            gh release upload $tag @files --clobber
+            gh release edit $tag --notes-file out/notes.md
+            gh release delete-asset $tag NotchLite-win-x64.zip.sha256 -y 2>$null
+            exit 0
+          }
+          gh release create $tag @files --title "NotchLite $tag" --notes-file out/notes.md --target main
