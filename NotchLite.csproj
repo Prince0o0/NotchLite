@@ -8,7 +8,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <RootNamespace>NotchLite</RootNamespace>
-    <Version>0.21.11</Version>
+    <Version>0.21.12</Version>
     <AssemblyName>NotchLite</AssemblyName>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <ApplicationIcon>Assets\NotchLite.ico</ApplicationIcon>

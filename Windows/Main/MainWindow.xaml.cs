@@ -901,8 +901,9 @@ public partial class MainWindow : Window
     private static bool IsFullscreenAppRunning()
     {
         // 2 = BUSY (เต็มจอ), 3 = D3D เต็มจอ (เกม), 4 = Presentation mode
-        return SHQueryUserNotificationState(out int state) == 0
-            && (state == 2 || state == 3 || state == 4);
+        // Windows บางทีตอบค้างว่าเต็มจอทั้งที่ปิดไปแล้ว: 2/3 ต้องมีหน้าต่างหน้าสุดครอบทั้งจอจริงด้วยถึงจะซ่อน (4 = โหมดนำเสนอ ที่ผู้ใช้ตั้งเอง)
+        if (SHQueryUserNotificationState(out int state) != 0) return false;
+        return state == 4 || ((state == 2 || state == 3) && ForegroundCoversMonitor());
     }
 
     // ---------- เพลง ----------
@@ -2251,7 +2252,7 @@ public partial class MainWindow : Window
         _tray = new System.Windows.Forms.NotifyIcon
         {
             Icon = LoadTrayIcon(),
-            Text = Loc.T("NotchLite v0.21.11 (ดับเบิลคลิก = ตั้งค่า)", "NotchLite v0.21.11 (double-click = settings)"),
+            Text = Loc.T("NotchLite v0.21.12 (ดับเบิลคลิก = ตั้งค่า)", "NotchLite v0.21.12 (double-click = settings)"),
             Visible = true,
             ContextMenuStrip = menu,
         };
